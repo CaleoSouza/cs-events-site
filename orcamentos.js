@@ -25,7 +25,10 @@ const CATALOGO = {
   "2027": [
     "Orçamento 15 Anos 2027.pdf",
     "Orçamento Casamento 2027.pdf",
+    "Orçamento Festas Infantis 2027.pdf",
+    "Orçamento Love Session 2027.pdf",
     "Orçamento Recepção de Formatura 2027.pdf",
+    "Orçamento Sessão Gestante 2027.pdf",
   ],
   "2028": [
     "Orçamento Casamento 2028.pdf",
