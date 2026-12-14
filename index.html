@@ -546,8 +546,12 @@ function fmtDia(str) {
 
 function parseData(str) {
   if (!str) return null;
-  // Formato: 'YYYY-MM-DD HH:MM' → converte espaço para T
-  return new Date(str.substring(0, 16).replace(' ', 'T'));
+  // Usa só a data ('YYYY-MM-DD'): a hora do JSON (versões antigas) é ignorada
+  return new Date(str.substring(0, 10) + 'T00:00');
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -770,9 +774,9 @@ function verEvento(idx) {
 
   const d    = parseData(ev.data_inicio);
   const data = d ? `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}` : '';
-  const hora = ev.data_inicio && ev.data_inicio.length > 10
-    ? ev.data_inicio.substring(11, 16) : '';
-  const dataHora = hora ? `${data} às ${hora}` : data;
+  // "Inicia às" é texto livre digitado no sistema (ex.: 14:00h)
+  const hora = (ev.inicia_as || '').trim();
+  const dataHora = hora ? `${data} · Inicia às ${hora}` : data;
 
   document.getElementById('ev-det-emoji').textContent  = getEmoji(ev.titulo, ev.categoria);
   document.getElementById('ev-det-titulo').textContent = ev.titulo || '(sem título)';
@@ -813,6 +817,7 @@ function verDia(dia) {
         <div class="dia-ev-title">${e.titulo || '(sem título)'}</div>
         ${e.descricao ? `<div class="dia-ev-desc">${e.descricao}</div>` : ''}
         ${e.local     ? `<div class="dia-ev-local"><i class="bi bi-geo-alt"></i> ${e.local}</div>` : ''}
+        ${(e.inicia_as || '').trim() ? `<div class="dia-ev-local"><i class="bi bi-clock"></i> Inicia às ${escHtml(e.inicia_as.trim())}</div>` : ''}
       </div>
     </div>`).join('');
 
